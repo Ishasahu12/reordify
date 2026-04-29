@@ -38,35 +38,73 @@ function Nav({ current, onNavigate, onCta }) {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <button onClick={() => onNavigate('home')} className="hover-lift focus-ring rounded-2xl text-left">
+        {/* Logo — always navigates to home */}
+        <button onClick={() => onNavigate('home')} className="focus-ring rounded-2xl text-left">
           <LogoMark />
         </button>
-        <nav className="hidden items-center gap-2 md:flex">
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-1 md:flex">
+          <button
+            onClick={() => onNavigate('product')}
+            className={`hover-lift focus-ring rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              current === 'product'
+                ? 'text-[var(--color-text)]'
+                : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
+            }`}
+          >
+            Product
+          </button>
           {[
-            { key: 'home', label: 'Product' },
             { key: 'pricing', label: 'Pricing' },
           ].map((item) => (
             <button
               key={item.key}
               onClick={() => onNavigate(item.key)}
-              className={`nav-link hover-lift focus-ring rounded-full px-4 py-2 text-sm text-[var(--color-muted)] ${current === item.key ? 'active' : ''}`}
+              className={`hover-lift focus-ring rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                current === item.key
+                  ? 'text-[var(--color-text)]'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
+              }`}
             >
               {item.label}
             </button>
           ))}
-          <button onClick={() => onCta('demo')} className="hover-lift focus-ring ml-2 rounded-full border border-[var(--color-line)] px-5 py-3 text-sm font-semibold text-[var(--color-text)]">
-            Free Demo
-          </button>
-          <button onClick={() => onCta('trial')} className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]">
-            Start Free Trial
-          </button>
         </nav>
-        <div className="flex items-center gap-2 md:hidden">
-          <button onClick={() => onNavigate(current === 'home' ? 'pricing' : 'home')} className="hover-lift focus-ring rounded-full border border-[var(--color-line)] px-4 py-2 text-sm font-semibold">
-            {current === 'home' ? 'Pricing' : 'Product'}
+
+        {/* Desktop CTA */}
+        <div className="hidden items-center gap-2 md:flex">
+          <button
+            onClick={() => onCta('signup')}
+            className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]"
+          >
+            Sign Up
           </button>
-          <button onClick={() => onCta('trial')} className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[#062912]">
-            Trial
+        </div>
+
+        {/* Mobile Nav */}
+        <div className="flex items-center gap-2 md:hidden">
+          {[
+            { key: 'product', label: 'Product' },
+            { key: 'pricing', label: 'Pricing' },
+          ].map((item) => (
+            <button
+              key={item.key}
+              onClick={() => onNavigate(item.key)}
+              className={`hover-lift focus-ring rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                current === item.key
+                  ? 'text-[var(--color-text)]'
+                  : 'text-[var(--color-muted)]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={() => onCta('signup')}
+            className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[#062912]"
+          >
+            Sign Up
           </button>
         </div>
       </div>
@@ -106,7 +144,7 @@ function Hero({ onCta }) {
           <span className="font-medium">Integrated with Shopify</span>
         </div>
         <h1 className="mt-7 max-w-3xl font-display text-[3rem] font-[800] leading-[0.96] tracking-[-0.06em] text-[var(--color-text)] sm:text-[4.2rem] lg:text-[5.25rem]">
-          Know What to Restock Before You Lose Sales
+          Stop <span className="text-red-500">Losing Sales</span>. Know What to Restock Today.
         </h1>
         <p className="mt-6 max-w-xl text-[1.125rem] leading-8 text-[var(--color-muted)]">
           See what's running out, how much money is at risk, and what to do next.
@@ -196,39 +234,53 @@ function Hero({ onCta }) {
 function ProblemSection() {
   return (
     <section className="reveal mx-auto max-w-7xl px-6 py-28 lg:px-10">
-      <div className="max-w-3xl">
-        <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">The problem</div>
-        <h2 className="mt-4 font-display text-[2.4rem] font-[800] leading-tight tracking-[-0.05em] sm:text-[3.4rem]">
+      <div className="mb-16 max-w-2xl">
+        <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-alert)]">The problem</div>
+        <h2 className="mt-4 font-display text-[2.6rem] font-[800] leading-tight tracking-[-0.05em] text-[var(--color-text)] sm:text-[3.4rem]">
           Every wrong inventory decision costs you money
         </h2>
+        <p className="mt-4 text-base text-[var(--color-muted)]">Two ways you lose money</p>
       </div>
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        <article className="hover-lift rounded-[32px] border border-[rgba(229,72,77,0.14)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-8 shadow-sm">
-          <div className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-alert)]">Lost sales</div>
-          <div className="mt-4 font-display text-[4rem] font-[800] leading-none tracking-[-0.06em] text-[var(--color-text)]">$86k</div>
-          <p className="mt-3 max-w-md text-lg leading-8 text-[var(--color-muted)]">
-            When bestsellers run dry, high-intent demand disappears before your team can react.
-          </p>
-          <div className="mt-8 rounded-[24px] border border-[rgba(229,72,77,0.10)] bg-white p-5">
-            <div className="text-sm font-medium text-[var(--color-text)]">2 flagship SKUs projected to stock out this week</div>
-            <div className="mt-2 text-sm text-[var(--color-muted)]">
-              Without action, paid traffic keeps sending buyers into unavailable inventory.
-            </div>
+      <div className="grid gap-8 lg:grid-cols-2">
+
+        {/* Card 1 — Missed Sales */}
+        <article className="hover-lift rounded-[32px] border border-[rgba(229,72,77,0.12)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-10 shadow-sm">
+          {/* Label */}
+          <div className="mb-5">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-alert)]">Missed sales</span>
           </div>
-        </article>
-        <article className="hover-lift rounded-[32px] border border-[var(--color-line)] bg-[linear-gradient(180deg,#fff_0%,#f8fff9_100%)] p-8 shadow-sm">
-          <div className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Dead stock</div>
-          <div className="mt-4 font-display text-[4rem] font-[800] leading-none tracking-[-0.06em] text-[var(--color-text)]">$1.9L</div>
-          <p className="mt-3 max-w-md text-lg leading-8 text-[var(--color-muted)]">
-            Buying the wrong volume ties up cash, storage, and attention in inventory that sits too long.
-          </p>
-          <div className="mt-8 rounded-[24px] border border-[var(--color-line)] bg-white p-5">
-            <div className="text-sm font-medium text-[var(--color-text)]">14 slow-moving variants holding 39 days of excess stock</div>
-            <div className="mt-2 text-sm text-[var(--color-muted)]">
-              Reordify flags what not to reorder, not just what to panic about.
-            </div>
+
+          {/* Main Number */}
+          <div className="font-display text-[3.5rem] font-[800] leading-none tracking-[-0.06em] text-[var(--color-text)]">$86K</div>
+
+          {/* Mini Info Box */}
+          <div className="mt-5 rounded-[16px] border border-[rgba(229,72,77,0.15)] bg-white px-4 py-3">
+            <span className="text-sm font-medium text-[var(--color-text)]">2 bestsellers run out this week</span>
           </div>
+
+          {/* Supporting line */}
+          <p className="mt-5 text-sm text-[var(--color-muted)]">Customers couldn't buy what was out of stock</p>
         </article>
+
+        {/* Card 2 — Blocked Cash */}
+        <article className="hover-lift rounded-[32px] border border-[rgba(229,72,77,0.12)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-10 shadow-sm">
+          {/* Label */}
+          <div className="mb-5">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-alert)]">Blocked cash</span>
+          </div>
+
+          {/* Main Number */}
+          <div className="font-display text-[3.5rem] font-[800] leading-none tracking-[-0.06em] text-[var(--color-text)]">$190K</div>
+
+          {/* Mini Info Box */}
+          <div className="mt-5 rounded-[16px] border border-[rgba(229,72,77,0.15)] bg-white px-4 py-3">
+            <span className="text-sm font-medium text-[var(--color-text)]">39 days of unsold stock on average</span>
+          </div>
+
+          {/* Supporting line */}
+          <p className="mt-5 text-sm text-[var(--color-muted)]">Money stuck in inventory that isn't selling</p>
+        </article>
+
       </div>
     </section>
   );
@@ -237,41 +289,51 @@ function ProblemSection() {
 function ShiftSection() {
   return (
     <section className="reveal mx-auto max-w-7xl px-6 py-28 lg:px-10">
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">The shift</div>
-          <h2 className="mt-4 font-display text-[2.4rem] font-[800] leading-tight tracking-[-0.05em] sm:text-[3.2rem]">
+          <h2 className="mt-4 font-display text-[2.6rem] font-[800] leading-tight tracking-[-0.05em] sm:text-[3.4rem]">
             Stop guessing. Start deciding.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--color-muted)]">
-            Replace noisy spreadsheets and weekly guesswork with one clear recommendation at the moment it matters.
+            From scattered data to one clear action at the moment it matters.
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <article className="relative z-10 rounded-[30px] border border-[var(--color-line)] bg-white p-7 shadow-sm">
-            <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">Before</div>
-            <h3 className="mt-3 font-display text-3xl font-[700] tracking-[-0.05em]">Spreadsheets + confusion</h3>
-            <ul className="mt-6 space-y-4 text-[1rem] leading-7 text-[var(--color-muted)]">
-              {['Lead times checked too late', 'Revenue risk hidden across tabs', 'Teams debate instead of act'].map((text) => (
-                <li key={text} className="flex gap-3">
-                  <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[rgba(18,21,31,0.24)]" />
+        <div className="grid gap-12 md:grid-cols-2">
+
+          {/* Before Card — muted, structured */}
+          <article className="rounded-[32px] border border-[rgba(18,21,31,0.08)] bg-white/50 p-9 shadow-sm opacity-75">
+            <div className="mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">Before</div>
+            <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">Spreadsheets & guesswork</h3>
+            <ul className="mt-6 space-y-[14px] text-[0.95rem] leading-6 text-[var(--color-muted)]">
+              {['Checked too late', 'Risk hidden across tabs', 'Debate instead of action'].map((text) => (
+                <li key={text} className="flex items-start gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-[rgba(18,21,31,0.18)] flex-shrink-0" />
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
           </article>
-          <article className="rounded-[30px] border border-[rgba(7,213,104,0.16)] bg-[linear-gradient(180deg,rgba(7,213,104,0.07)_0%,#fff_100%)] p-7 shadow-sm">
-            <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">After</div>
-            <h3 className="mt-3 font-display text-3xl font-[700] tracking-[-0.05em]">Clear actions + decisions</h3>
-            <ul className="mt-6 space-y-4 text-[1rem] leading-7 text-[var(--color-muted)]">
-              {['See which SKU needs attention first', 'Know the money at risk instantly', 'Take the recommended reorder action today'].map((text) => (
-                <li key={text} className="flex gap-3">
-                  <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[var(--color-accent)]" />
+
+          {/* After Card — dominant, structured */}
+          <article className="relative z-10 rounded-[32px] border border-[rgba(7,213,104,0.16)] bg-[linear-gradient(180deg,rgba(7,213,104,0.06)_0%,#fff_100%)] p-9 shadow-sm">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[rgba(7,213,104,0.10)] px-4 py-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">After</span>
+            </div>
+            <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">Clear actions. Fast decisions.</h3>
+            <ul className="mt-6 space-y-[14px] text-[0.95rem] leading-6 text-[var(--color-muted)]">
+              {['See what needs attention first', 'Know money at risk instantly', 'Take action in one click'].map((text) => (
+                <li key={text} className="flex items-start gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-[var(--color-accent)] flex-shrink-0" />
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
           </article>
+
         </div>
       </div>
     </section>
@@ -285,8 +347,11 @@ function WalkthroughSection({ onCta, copied, onCopy }) {
         <div className="max-w-2xl">
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Product walkthrough</div>
           <h2 className="mt-4 font-display text-[2.4rem] font-[800] leading-tight tracking-[-0.05em] sm:text-[3.2rem]">
-            A product view built around the next decision
+            From alert to action in one screen
           </h2>
+          <p className="mt-4 text-base text-[var(--color-muted)]">
+            See what's at risk, understand the impact, and take action instantly.
+          </p>
         </div>
         <div className="tooltip-wrap relative">
           <button onClick={onCopy} className="hover-lift focus-ring rounded-full border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-semibold text-[var(--color-text)]">
@@ -297,67 +362,136 @@ function WalkthroughSection({ onCta, copied, onCopy }) {
           </div>
         </div>
       </div>
+
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <article className="hover-lift rounded-[32px] border border-[var(--color-line)] bg-white p-6 shadow-[0_24px_70px_rgba(23,28,45,0.08)]">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">Urgent recommendation</div>
-              <h3 className="mt-2 font-display text-[2rem] font-[700] tracking-[-0.05em]">Stockout alert</h3>
+
+        {/* Main card — 3-step flow */}
+        <article className="hover-lift rounded-[32px] border border-[var(--color-line)] bg-white p-8 shadow-[0_24px_70px_rgba(23,28,45,0.08)]">
+          {/* Header */}
+          <div className="mb-8">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">Stockout alert</div>
+            <div className="mt-1 flex items-center gap-3">
+              <span className="text-sm font-semibold text-[var(--color-text)]">Hydration Pack</span>
+              <span className="rounded-full bg-[var(--color-alert-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-alert)]">5 days left</span>
             </div>
-            <div className="rounded-full bg-[var(--color-alert-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-alert)]">5 days left</div>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[
-              ['Risk', '$1,240', 'Revenue exposed'],
-              ['Revenue', '$8,920', '7-day run rate'],
-              ['Action', '120 units', 'Order today'],
-            ].map((item) => (
-              <div key={item[0]} className="rounded-[24px] border border-[var(--color-line)] p-4">
-                <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{item[0]}</div>
-                <div className="mt-3 font-display text-[2.4rem] font-[700] tracking-[-0.05em]">{item[1]}</div>
-                <div className="mt-2 text-sm text-[var(--color-muted)]">{item[2]}</div>
+
+          {/* 3-step flow */}
+          <div className="space-y-4">
+            {/* Step 1 — Alert */}
+            <div className="flex items-center gap-4 rounded-[20px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(229,72,77,0.10)] text-sm font-bold text-[var(--color-alert)]">1</div>
+              <div className="flex-1">
+                <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">Step 1</div>
+                <div className="mt-1 text-sm font-semibold text-[var(--color-text)]">Stockout detected</div>
               </div>
-            ))}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-alert)" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </div>
+
+            {/* Step 2 — Impact */}
+            <div className="flex items-center gap-4 rounded-[20px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(229,72,77,0.10)] text-sm font-bold text-[var(--color-alert)]">2</div>
+              <div className="flex-1">
+                <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">Step 2</div>
+                <div className="mt-1 text-sm font-semibold text-[var(--color-text)]">$1,240 at risk</div>
+                <div className="mt-0.5 text-xs text-[var(--color-muted)]">Revenue exposed</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-alert)" strokeWidth="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+
+            {/* Step 3 — Action (dominant) */}
+            <div className="rounded-[24px] border-2 border-[rgba(7,213,104,0.25)] bg-[var(--color-accent-soft)] p-6">
+              <div className="mb-2 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-sm font-bold text-[var(--color-accent)]">3</div>
+                <span className="text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Step 3 — Action</span>
+              </div>
+              <div className="font-display text-[2.2rem] font-[800] tracking-[-0.05em] text-[var(--color-text)]">Order 120 units today</div>
+              <div className="mt-2 text-sm text-[var(--color-muted)]">Before 4:00 PM to avoid weekend stockout</div>
+            </div>
           </div>
-          <div className="mt-6 rounded-[24px] border border-[rgba(7,213,104,0.16)] bg-[var(--color-accent-soft)] p-5">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+          {/* Final action bar */}
+          <div className="mt-6 rounded-[24px] border border-[rgba(7,213,104,0.15)] bg-white px-6 py-5 shadow-sm">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">Recommended next move</div>
-                <div className="mt-2 text-lg font-semibold text-[var(--color-text)]">
-                  Place PO-2841 before 4:00 PM to avoid a weekend stockout
-                </div>
+                <div className="text-sm font-medium text-[var(--color-text)]">Place PO-2841 now to avoid weekend stockout</div>
+                <div className="mt-1 text-xs text-[var(--color-muted)]">BluePeak Fulfillment · $42,600 · Est. Tue</div>
               </div>
-              <button onClick={() => onCta('purchase')} className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912]">
-                Approve action
+              <button onClick={() => onCta('purchase')} className="hover-lift focus-ring shrink-0 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.25)]">
+                Approve Order
               </button>
             </div>
           </div>
         </article>
-        <div className="grid gap-6">
-          <article className="rounded-[30px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-6">
-            <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">No extra reading</div>
-            <p className="mt-3 text-lg leading-8 text-[var(--color-text)]">
-              Reordify surfaces the SKU, the urgency, the money at risk, and the action — all in one frame.
-            </p>
-          </article>
-          <article className="rounded-[30px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
-            <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">Empty state</div>
-            <div className="mt-5 flex items-center gap-4 rounded-[24px] border border-dashed border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-5">
-              <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-                <rect x="7" y="10" width="32" height="24" rx="12" fill="rgba(7,213,104,0.10)" />
-                <path d="M15 23L21 28L31 17" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div>
-                <div className="font-semibold text-[var(--color-text)]">No urgent decisions right now</div>
-                <div className="mt-1 text-sm leading-6 text-[var(--color-muted)]">
-                  All tracked SKUs are within healthy reorder windows. Check slower movers next.
+
+        {/* Right side cards */}
+        <div className="grid gap-5">
+          {/* Card 1 — No analysis needed */}
+          <article className="rounded-[28px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="mb-4 text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">No analysis needed</div>
+            <h3 className="font-display text-[1.3rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">
+              Everything you need in one view
+            </h3>
+            <div className="mt-5 space-y-3">
+              {[
+                { label: 'SKU to act on' },
+                { label: 'Money at risk' },
+                { label: 'What to do next' },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center gap-3 rounded-[14px] bg-[rgba(18,21,31,0.03)] px-4 py-3">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-accent-soft)]">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="3">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span className="text-sm font-medium text-[var(--color-text)]">{item.label}</span>
                 </div>
-                <button onClick={() => onCta('review-slow')} className="hover-lift focus-ring mt-3 rounded-full border border-[var(--color-line)] px-4 py-2 text-sm font-semibold">
-                  Review slower SKUs
+              ))}
+            </div>
+          </article>
+
+          {/* Card 2 — Nothing urgent */}
+          <article className="rounded-[28px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="flex items-start gap-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(7,213,104,0.10)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div className="flex-1">
+                <div className="text-sm font-semibold text-[var(--color-text)]">Nothing urgent? You're covered.</div>
+                <div className="mt-1 text-sm text-[var(--color-muted)]">All products are within safe stock levels.</div>
+                <button onClick={() => onCta('review-slow')} className="hover-lift focus-ring mt-4 rounded-full border border-[var(--color-line)] px-4 py-2 text-sm font-semibold text-[var(--color-text)]">
+                  Review inventory
                 </button>
               </div>
             </div>
           </article>
+
+          {/* View Product CTA */}
+          <button
+            onClick={() => onCta('view-product')}
+            className="hover-lift focus-ring w-full rounded-[24px] border border-[var(--color-line)] bg-white px-6 py-5 text-left shadow-sm"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-sm font-semibold text-[var(--color-text)]">Explore the full product experience</div>
+                <div className="mt-1 text-xs text-[var(--color-muted)]">See how Reordify tracks inventory, predicts demand, and guides every decision</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-muted)" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -430,9 +564,9 @@ function ProductViewSection({ mode, setMode, onCta }) {
     <section className="reveal mx-auto max-w-7xl px-6 py-28 lg:px-10">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Product page</div>
+          <div className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Product</div>
           <h2 className="mt-4 font-display text-[2.4rem] font-[800] leading-tight tracking-[-0.05em] sm:text-[3.2rem]">
-            Understand the product visually, not verbally
+            See exactly what to do next
           </h2>
         </div>
         <div className="inline-flex rounded-full border border-[var(--color-line)] bg-white p-1 shadow-sm">
@@ -451,47 +585,45 @@ function ProductViewSection({ mode, setMode, onCta }) {
         <article className="rounded-[34px] border border-[var(--color-line)] bg-white p-5 shadow-[0_30px_80px_rgba(23,28,45,0.08)] lg:p-7">
           <div className="flex items-center justify-between rounded-[22px] border border-[var(--color-line)] px-4 py-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-muted)]">Reordify workspace</div>
-              <div className="mt-1 text-base font-semibold text-[var(--color-text)]">Purchase recommendations</div>
+              <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-muted)]">Stockout alert</div>
+              <div className="mt-1 text-base font-semibold text-[var(--color-alert)]">Hydration Pack</div>
             </div>
-            <div className="rounded-full bg-[var(--color-accent-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">
-              Connected to Shopify
+            <div className="rounded-full bg-[rgba(18,21,31,0.04)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+              5 days left
             </div>
           </div>
+
           {mode === 'risk' && (
-            <div className="view-panel mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="rounded-[28px] border border-[rgba(229,72,77,0.14)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-6">
-                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-alert)]">Risk view</div>
-                <div className="mt-4 font-display text-[3.8rem] font-[800] leading-none tracking-[-0.06em]">$1,240</div>
-                <div className="mt-2 text-base font-semibold text-[var(--color-text)]">Revenue at risk in 5 days</div>
-                <div className="mt-6 rounded-[22px] border border-[rgba(229,72,77,0.10)] bg-white p-4 text-sm leading-7 text-[var(--color-muted)]">
-                  Hydration Pack will cross the minimum safe buffer before your next inbound shipment.
+            <div className="view-panel mt-6">
+              <div className="rounded-[28px] border border-[rgba(229,72,77,0.12)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-6">
+                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-alert)]">Risk</div>
+                <div className="mt-3 font-display text-[2.5rem] font-[800] tracking-[-0.05em] text-[var(--color-text)]">$1,240</div>
+                <div className="mt-3 rounded-[16px] border border-[rgba(229,72,77,0.10)] bg-white px-4 py-3 text-sm text-[var(--color-muted)]">
+                  Revenue at risk if stock runs out before reorder arrives.
                 </div>
               </div>
-              <div className="rounded-[28px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-6">
-                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-muted)]">Supporting signals</div>
-                <div className="mt-4 space-y-4">
+              <div className="mt-4 rounded-[28px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-6">
+                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-muted)] mb-4">Supporting signals</div>
+                <div className="space-y-3">
                   {['Lead time: 9 days', 'Avg. daily sales: 24 units', 'Current stock: 132 units'].map((t) => (
-                    <div key={t} className="rounded-[18px] bg-white px-4 py-3 text-sm font-medium text-[var(--color-text)]">{t}</div>
+                    <div key={t} className="rounded-[14px] bg-white px-4 py-3 text-sm font-medium text-[var(--color-text)]">{t}</div>
                   ))}
                 </div>
               </div>
             </div>
           )}
+
           {mode === 'revenue' && (
-            <div className="view-panel mt-6 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-              <div className="rounded-[28px] border border-[var(--color-line)] bg-[linear-gradient(180deg,rgba(7,213,104,0.09),#fff)] p-6">
-                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]">Revenue view</div>
-                <div className="mt-4 font-display text-[3.8rem] font-[800] leading-none tracking-[-0.06em]">$8,920</div>
-                <div className="mt-2 text-base font-semibold text-[var(--color-text)]">7-day run rate protected</div>
-                <div className="mt-6 text-sm leading-7 text-[var(--color-muted)]">
-                  The reorder keeps your highest-converting SKU available through the strongest conversion window this week.
-                </div>
+            <div className="view-panel mt-6">
+              <div className="rounded-[28px] border border-[var(--color-line)] bg-[linear-gradient(180deg,rgba(7,213,104,0.08),#fff)] p-6">
+                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]">Revenue</div>
+                <div className="mt-3 font-display text-[2.5rem] font-[800] tracking-[-0.05em] text-[var(--color-text)]">$8,920</div>
+                <div className="mt-3 text-sm text-[var(--color-muted)]">7-day run rate protected by keeping stock available.</div>
               </div>
-              <div className="rounded-[28px] border border-[var(--color-line)] bg-white p-6">
-                <div className="space-y-4">
+              <div className="mt-4 rounded-[28px] border border-[var(--color-line)] bg-white p-6">
+                <div className="space-y-3">
                   {[['Today', '$1,180'], ['Tomorrow', '$1,260'], ['3 days', '$1,410'], ['7 days', '$8,920']].map((row) => (
-                    <div key={row[0]} className="flex items-center justify-between rounded-[18px] bg-[rgba(18,21,31,0.03)] px-4 py-3">
+                    <div key={row[0]} className="flex items-center justify-between rounded-[14px] bg-[rgba(18,21,31,0.03)] px-4 py-3">
                       <span className="text-sm text-[var(--color-muted)]">{row[0]}</span>
                       <span className="font-semibold text-[var(--color-text)]">{row[1]}</span>
                     </div>
@@ -500,52 +632,102 @@ function ProductViewSection({ mode, setMode, onCta }) {
               </div>
             </div>
           )}
+
           {mode === 'action' && (
-            <div className="view-panel mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="rounded-[28px] border border-[rgba(7,213,104,0.16)] bg-[var(--color-accent-soft)] p-6">
-                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]">Action view</div>
-                <div className="mt-4 font-display text-[3.5rem] font-[800] leading-none tracking-[-0.06em]">Order 120</div>
-                <div className="mt-2 text-base font-semibold text-[var(--color-text)]">Units today before 4:00 PM</div>
-                <button onClick={() => onCta('approve')} className="hover-lift focus-ring mt-6 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912]">
-                  Approve reorder
+            <div className="view-panel mt-6">
+              {/* Decision — most dominant */}
+              <div className="rounded-[28px] border border-[rgba(7,213,104,0.20)] bg-[var(--color-accent-soft)] p-6">
+                <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-accent)] mb-2">Decision</div>
+                <div className="font-display text-[2.8rem] font-[800] leading-[1] tracking-[-0.05em] text-[var(--color-text)]">Order 120 units today</div>
+                <div className="mt-3 text-sm text-[var(--color-muted)]">Before 4:00 PM to avoid weekend stockout</div>
+              </div>
+
+              {/* Secondary metrics */}
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="rounded-[20px] border border-[var(--color-line)] bg-white p-5">
+                  <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-alert)]">Risk</div>
+                  <div className="mt-2 font-display text-[1.8rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">$1,240</div>
+                </div>
+                <div className="rounded-[20px] border border-[var(--color-line)] bg-white p-5">
+                  <div className="text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Revenue</div>
+                  <div className="mt-2 font-display text-[1.8rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">$8,920</div>
+                </div>
+              </div>
+
+              {/* Action box */}
+              <div className="mt-4 rounded-[24px] border border-[rgba(7,213,104,0.12)] bg-white px-5 py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-medium text-[var(--color-text)]">Place PO-2841 now to avoid weekend stockout</div>
+                    <div className="mt-1 text-xs text-[var(--color-muted)]">BluePeak Fulfillment · $42,600 · Est. Tue</div>
+                  </div>
+                  <button onClick={() => onCta('approve')} className="hover-lift focus-ring shrink-0 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]">
+                    Approve Order
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </article>
+
+        {/* Right side cards */}
+        <div className="grid gap-5">
+          {/* Card 1 — Everything in one view */}
+          <article className="rounded-[28px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)] mb-4">One view</div>
+            <h3 className="font-display text-[1.3rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">
+              Everything you need, nothing you don't
+            </h3>
+            <div className="mt-4 space-y-3">
+              {[
+                { icon: '📦', label: 'SKU' },
+                { icon: '⚠️', label: 'Risk' },
+                { icon: '💰', label: 'Money' },
+                { icon: '✅', label: 'Action' },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center gap-3 rounded-[14px] bg-[rgba(18,21,31,0.03)] px-4 py-3">
+                  <span className="text-base">{item.icon}</span>
+                  <span className="text-sm font-medium text-[var(--color-text)]">{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* Card 2 — No urgent decisions */}
+          <article className="rounded-[28px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="flex items-start gap-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(7,213,104,0.10)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div className="flex-1">
+                <div className="text-sm font-semibold text-[var(--color-text)]">No urgent decisions right now</div>
+                <div className="mt-1 text-sm text-[var(--color-muted)]">All SKUs are in safe range. Check slower movers next.</div>
+                <button onClick={() => onCta('review-slow')} className="hover-lift focus-ring mt-4 rounded-full border border-[var(--color-line)] px-4 py-2 text-sm font-semibold text-[var(--color-text)]">
+                  Review inventory
                 </button>
               </div>
-              <div className="rounded-[28px] border border-[var(--color-line)] bg-white p-6">
-                <div className="space-y-4">
-                  {[['Supplier', 'BluePeak Fulfillment'], ['PO value', '$42,600'], ['Expected arrival', 'Next Tuesday'], ['Decision confidence', 'High']].map((row) => (
-                    <div key={row[0]} className="flex items-center justify-between rounded-[18px] border border-[var(--color-line)] px-4 py-3">
-                      <span className="text-sm text-[var(--color-muted)]">{row[0]}</span>
-                      <span className="font-semibold text-[var(--color-text)]">{row[1]}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
-          )}
-        </article>
-        <article className="rounded-[34px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-5 shadow-sm">
-          <div className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">Mobile preview</div>
-          <div className="mx-auto mt-5 max-w-[290px] rounded-[38px] border-[10px] border-[var(--color-text)] bg-white p-3 shadow-[0_24px_60px_rgba(18,21,31,0.12)]">
-            <div className="mx-auto mb-4 h-1.5 w-20 rounded-full bg-[rgba(18,21,31,0.16)]" />
-            <div className="rounded-[28px] bg-[linear-gradient(180deg,rgba(140,102,255,0.08),rgba(7,213,104,0.10),#fff)] p-4">
-              <div className="text-xs uppercase tracking-[0.16em] text-[var(--color-muted)]">Today's call</div>
-              <div className="mt-2 font-display text-[1.8rem] font-[700] tracking-[-0.05em]">Order 120</div>
-              <div className="mt-2 text-sm leading-6 text-[var(--color-muted)]">Hydration Pack will stock out in 5 days.</div>
-              <button onClick={() => onCta('mobile-approve')} className="hover-lift focus-ring mt-4 w-full rounded-full bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-[#062912]">
-                Approve now
-              </button>
-            </div>
-            <div className="mt-4 rounded-[24px] border border-[var(--color-line)] p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-[var(--color-muted)]">Revenue protected</span>
-                <span className="font-semibold text-[var(--color-text)]">$8,920</span>
+          </article>
+
+          {/* View full product CTA */}
+          <button
+            onClick={() => onCta('view-product')}
+            className="hover-lift focus-ring w-full rounded-[24px] border border-[var(--color-line)] bg-white px-6 py-5 text-left shadow-sm"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-sm font-semibold text-[var(--color-text)]">View full product</div>
+                <div className="mt-1 text-xs text-[var(--color-muted)]">Explore how Reordify works in detail</div>
               </div>
-              <div className="mt-3 h-2 rounded-full bg-[rgba(18,21,31,0.06)]">
-                <div className="h-full w-[72%] rounded-full bg-[var(--color-accent)]" />
-              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-muted)" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
             </div>
-          </div>
-        </article>
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -655,11 +837,383 @@ function FinalCTA({ onCta }) {
   );
 }
 
-function Footer() {
+function PrivacyPolicyPage({ onNavigate }) {
   return (
-    <footer className="mx-auto flex max-w-7xl flex-col gap-3 px-6 pb-10 pt-4 text-sm text-[var(--color-muted)] lg:flex-row lg:items-center lg:justify-between lg:px-10">
-      <div>Reordify — inventory decisions for Shopify / D2C brands</div>
-      <div>Built to tell teams what to do next</div>
+    <div className="mx-auto max-w-[720px] px-6 py-20 lg:px-8">
+      {/* Header */}
+      <div className="mb-12">
+        <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--color-text)]">Privacy Policy</h1>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">Last updated: April 2026</p>
+      </div>
+
+      {/* Intro */}
+      <section className="mb-10">
+        <p className="text-base leading-relaxed text-[var(--color-text)]">
+          Reordify is an inventory forecasting tool for Shopify merchants. This policy explains what data we collect, why we collect it, and how we keep it safe. We've written it to be plain and readable, not legalese.
+        </p>
+      </section>
+
+      {/* Who we are */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Who we are</h2>
+        <p className="text-base leading-relaxed text-[var(--color-muted)]">
+          Reordify is a product built for Shopify and D2C brands. We help teams know exactly what to restock before they lose sales. Our team is small, focused, and genuinely cares about getting inventory decisions right for your business.
+        </p>
+      </section>
+
+      {/* What data we collect */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">What data we collect</h2>
+        <ul className="space-y-3">
+          {[
+            { label: 'Order history', desc: 'Your past sales data to forecast future demand' },
+            { label: 'Product & inventory data', desc: 'SKUs, stock levels, and lead times to calculate replenishment needs' },
+            { label: 'Store metadata', desc: 'Shopify store information needed to connect and sync properly' },
+          ].map((item) => (
+            <li key={item.label} className="flex gap-3 text-base">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-[var(--color-text)]">{item.label} — {item.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* How we use your data */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">How we use your data</h2>
+        <p className="text-base leading-relaxed text-[var(--color-muted)]">
+          We use your data to generate inventory forecasts, highlight products at risk of stockout, and suggest reorder quantities based on your sales velocity and lead times. That's it. We don't use your data for ads, analytics dashboards sold to third parties, or any purpose beyond improving your inventory decisions.
+        </p>
+      </section>
+
+      {/* Data sharing */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Data sharing & third parties</h2>
+        <p className="mb-4 rounded-2xl border border-[rgba(7,213,104,0.2)] bg-[var(--color-accent-soft)] px-5 py-4 text-base font-medium text-[var(--color-text)]">
+          We do not sell, rent, or share your store data with any third party. Period.
+        </p>
+        <p className="mb-3 text-base text-[var(--color-muted)]">We work with a small number of trusted providers:</p>
+        <ul className="space-y-2">
+          <li className="flex gap-3 text-base">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-muted)]" />
+            <span className="text-[var(--color-text)]"><strong>Neon</strong> — our cloud database where your data is stored securely</span>
+          </li>
+          <li className="flex gap-3 text-base">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-muted)]" />
+            <span className="text-[var(--color-text)]"><strong>Shopify</strong> — your store platform, connected via official OAuth</span>
+          </li>
+        </ul>
+      </section>
+
+      {/* Data retention & deletion */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Data retention & deletion</h2>
+        <p className="text-base leading-relaxed text-[var(--color-muted)]">
+          You can delete your account and all associated data at any time from your settings. When you delete your account, we remove your data from our systems within 30 days. We keep some anonymized usage data for product improvement purposes, but this data cannot be linked back to your store.
+        </p>
+      </section>
+
+      {/* Security */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Security</h2>
+        <ul className="space-y-3">
+          {[
+            'Data encrypted in transit and at rest',
+            'Row-level security so each store only sees its own data',
+            'Secure OAuth storage — we never store your Shopify credentials',
+            "No customer PII stored beyond what's needed for app functionality",
+          ].map((item) => (
+            <li key={item} className="flex gap-3 text-base">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-[var(--color-text)]">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Your rights */}
+      <section className="mb-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Your rights</h2>
+        <ul className="space-y-3">
+          {[
+            'Access your data at any time',
+            'Export your data in a portable format',
+            'Delete your account and all associated data',
+            'Contact us with any privacy concerns — we respond within 48 hours',
+          ].map((item) => (
+            <li key={item} className="flex gap-3 text-base">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-[var(--color-muted)]">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Contact */}
+      <section className="mb-10 border-t border-[var(--color-line)] pt-10">
+        <h2 className="mb-4 font-display text-xl font-bold tracking-[-0.02em] text-[var(--color-text)]">Contact us</h2>
+        <p className="mb-2 text-base text-[var(--color-text)]">Reordify</p>
+        <p className="text-base text-[var(--color-muted)]">
+          Email: <a href="mailto:privacy@reordify.com" className="text-[var(--color-accent)] hover:underline">privacy@reordify.com</a>
+        </p>
+      </section>
+
+      {/* Back to home */}
+      <div className="mt-12">
+        <button
+          onClick={() => onNavigate('home')}
+          className="text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+        >
+          ← Back to home
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ProductPage({ onCta }) {
+  return (
+    <div className="min-h-screen">
+      {/* SECTION 1 — ENTRY (Centered walkthrough UI) */}
+      <section className="mx-auto max-w-4xl px-6 py-20 lg:px-10">
+        <div className="rounded-[28px] border border-[var(--color-line)] bg-white p-8 shadow-[0_20px_60px_rgba(23,28,45,0.08)] lg:p-10">
+          <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-4">
+            <div className="flex items-center gap-3">
+              <div className="h-3 w-3 rounded-full bg-[var(--color-alert)]" />
+              <span className="font-medium text-[var(--color-text)]">Stockout Alert</span>
+            </div>
+            <span className="text-sm text-[var(--color-muted)]">2 hours ago</span>
+          </div>
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <div className="flex items-end gap-4">
+                <div>
+                  <div className="text-sm text-[var(--color-muted)]">SKU</div>
+                  <div className="mt-1 font-display text-xl font-bold text-[var(--color-text)]">WRN-BLK-L</div>
+                </div>
+                <div className="h-10 w-px bg-[var(--color-line)]" />
+                <div>
+                  <div className="text-sm text-[var(--color-muted)]">Days left</div>
+                  <div className="mt-1 font-display text-2xl font-bold text-[var(--color-alert)]">3</div>
+                </div>
+                <div className="h-10 w-px bg-[var(--color-line)]" />
+                <div>
+                  <div className="text-sm text-[var(--color-muted)]">Revenue at risk</div>
+                  <div className="mt-1 font-display text-2xl font-bold text-[var(--color-text)]">$12,480</div>
+                </div>
+              </div>
+              <div className="mt-6">
+                <div className="text-sm text-[var(--color-muted)]">Recommended action</div>
+                <div className="mt-2 rounded-2xl bg-[rgba(7,213,104,0.08)] p-4">
+                  <span className="font-display text-2xl font-bold text-[var(--color-accent)]">Order 120 units today</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-end">
+              <button className="hover-lift focus-ring w-full rounded-full bg-[var(--color-accent)] py-4 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]">
+                Approve Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2 — BREAKDOWN (3 cards) */}
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {/* Alert Card */}
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-3 w-3 rounded-full bg-[var(--color-alert)]" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-alert)]">Alert</span>
+            </div>
+            <div className="space-y-3">
+              <div className="rounded-xl bg-[var(--color-alert-soft)] px-3 py-2">
+                <div className="text-xs text-[var(--color-alert)]">Stockout risk</div>
+                <div className="font-display text-lg font-bold text-[var(--color-alert)]">3 days left</div>
+              </div>
+              <div className="rounded-xl border border-[var(--color-line)] px-3 py-2">
+                <div className="text-xs text-[var(--color-muted)]">SKU</div>
+                <div className="font-medium text-[var(--color-text)]">WRN-BLK-L</div>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-[var(--color-muted)]">We detect risk before it happens</p>
+          </div>
+
+          {/* Impact Card */}
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-3 w-3 rounded-full bg-[var(--color-text)]" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text)]">Impact</span>
+            </div>
+            <div className="space-y-3">
+              <div className="rounded-xl bg-[rgba(18,21,31,0.04)] px-3 py-2">
+                <div className="text-xs text-[var(--color-muted)]">Revenue at risk</div>
+                <div className="font-display text-2xl font-bold text-[var(--color-text)]">$12,480</div>
+              </div>
+              <div className="rounded-xl border border-[var(--color-line)] px-3 py-2">
+                <div className="text-xs text-[var(--color-muted)]">Daily sales velocity</div>
+                <div className="font-medium text-[var(--color-text)]">8 units/day</div>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-[var(--color-muted)]">See exactly how much money is on the line</p>
+          </div>
+
+          {/* Action Card */}
+          <div className="rounded-[24px] border-2 border-[var(--color-accent)] bg-white p-6 shadow-[0_14px_40px_rgba(7,213,104,0.12)]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-3 w-3 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">Action</span>
+            </div>
+            <div className="space-y-3">
+              <div className="rounded-xl bg-[var(--color-accent-soft)] px-3 py-2">
+                <div className="text-xs text-[var(--color-accent)]">Recommended</div>
+                <div className="font-display text-lg font-bold text-[var(--color-accent)]">Order 120 units</div>
+              </div>
+              <button className="hover-lift focus-ring w-full rounded-full bg-[var(--color-accent)] py-3 text-sm font-semibold text-[#062912]">
+                Approve Order
+              </button>
+            </div>
+            <p className="mt-4 text-sm text-[var(--color-muted)]">Take action in one click</p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3 — NAVIGATION (Tabs) */}
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {/* At Risk Tab */}
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white shadow-sm">
+            <div className="flex border-b border-[var(--color-line)]">
+              <button className="flex-1 border-b-2 border-[var(--color-accent)] px-4 py-3 text-sm font-medium text-[var(--color-text)]">At Risk</button>
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">All</button>
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">Insights</button>
+            </div>
+            <div className="space-y-3 p-4">
+              <div className="flex items-center justify-between rounded-xl border border-[var(--color-line)] p-3">
+                <div>
+                  <div className="text-xs text-[var(--color-muted)]">WRN-BLK-L</div>
+                  <div className="font-medium text-[var(--color-text)]">3 days</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-xs text-[var(--color-alert)]">$12,480</div>
+                  <div className="text-xs text-[var(--color-accent)]">Order 120</div>
+                </div>
+              </div>
+            </div>
+            <div className="border-t border-[var(--color-line)] p-4">
+              <p className="text-xs text-[var(--color-muted)]">See what needs attention first</p>
+            </div>
+          </div>
+
+          {/* All Products Tab */}
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white shadow-sm">
+            <div className="flex border-b border-[var(--color-line)]">
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">At Risk</button>
+              <button className="flex-1 border-b-2 border-[var(--color-accent)] px-4 py-3 text-sm font-medium text-[var(--color-text)]">All</button>
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">Insights</button>
+            </div>
+            <div className="space-y-3 p-4">
+              {['WRN-BLK-L', 'CRG-NAV-M', 'HOD-WHT-S'].map((sku) => (
+                <div key={sku} className="flex items-center justify-between rounded-xl border border-[var(--color-line)] p-3">
+                  <div className="text-xs text-[var(--color-muted)]">{sku}</div>
+                  <div className="h-2 w-24 rounded-full bg-[rgba(18,21,31,0.08)]">
+                    <div className="h-2 w-16 rounded-full bg-[var(--color-accent)]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-[var(--color-line)] p-4">
+              <p className="text-xs text-[var(--color-muted)]">Track everything in one place</p>
+            </div>
+          </div>
+
+          {/* Insights Tab */}
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white shadow-sm">
+            <div className="flex border-b border-[var(--color-line)]">
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">At Risk</button>
+              <button className="flex-1 px-4 py-3 text-sm font-medium text-[var(--color-muted)]">All</button>
+              <button className="flex-1 border-b-2 border-[var(--color-accent)] px-4 py-3 text-sm font-medium text-[var(--color-text)]">Insights</button>
+            </div>
+            <div className="space-y-3 p-4">
+              <div className="rounded-xl border border-[var(--color-line)] p-3">
+                <div className="text-xs text-[var(--color-muted)]">Top seller</div>
+                <div className="font-medium text-[var(--color-text)]">WRN-BLK-L</div>
+              </div>
+              <div className="rounded-xl border border-[var(--color-line)] p-3">
+                <div className="text-xs text-[var(--color-muted)]">Velocity trend</div>
+                <div className="font-medium text-[var(--color-accent)]">+12% this week</div>
+              </div>
+            </div>
+            <div className="border-t border-[var(--color-line)] p-4">
+              <p className="text-xs text-[var(--color-muted)]">Understand demand patterns</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — DECISION LOGIC */}
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="mx-auto max-w-md text-center">
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-8 shadow-sm">
+            <div className="mb-4 text-sm text-[var(--color-muted)]">Your decision</div>
+            <div className="rounded-2xl bg-[var(--color-accent-soft)] p-6">
+              <span className="font-display text-4xl font-bold text-[var(--color-accent)]">Order 120 units</span>
+            </div>
+            <p className="mt-6 text-sm text-[var(--color-muted)]">Based on recent sales and trends</p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — EMPTY STATE */}
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="mx-auto max-w-sm text-center">
+          <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-8 shadow-sm">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)]">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3 className="mt-6 font-display text-xl font-bold text-[var(--color-text)]">No urgent decisions</h3>
+            <p className="mt-2 text-sm text-[var(--color-muted)]">Everything is under control</p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — CTA */}
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <button
+            onClick={() => onCta('trial')}
+            className="hover-lift focus-ring rounded-full bg-[var(--color-accent)] px-8 py-4 text-sm font-semibold text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]"
+          >
+            Start Free Trial
+          </button>
+          <button
+            onClick={() => onCta('demo')}
+            className="hover-lift focus-ring rounded-full border border-[var(--color-line)] bg-white px-8 py-4 text-sm font-semibold text-[var(--color-text)]"
+          >
+            Free Demo
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Footer({ onNavigate }) {
+  return (
+    <footer className="border-t border-[var(--color-line)] bg-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-6 px-8 py-5">
+        <span className="text-xs text-[var(--color-muted)]">© 2026 Reordify. All rights reserved.</span>
+        <button onClick={() => onNavigate('privacy')} className="text-xs text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]">
+          Privacy Policy
+        </button>
+        <a href="#" className="text-xs text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]">
+          Terms of Service
+        </a>
+      </div>
     </footer>
   );
 }
@@ -667,7 +1221,7 @@ function Footer() {
 function DemoModal({ open, onClose, type, triggerToast }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ businessName: '', email: '', orders: '', category: '' });
+  const [form, setForm] = useState({ businessName: '', email: '', storeUrl: '', orders: '', category: '' });
   const [focused, setFocused] = useState(null);
 
   useEffect(() => {
@@ -675,7 +1229,7 @@ function DemoModal({ open, onClose, type, triggerToast }) {
       setTimeout(() => {
         setStep(1);
         setSubmitted(false);
-        setForm({ businessName: '', email: '', orders: '', category: '' });
+        setForm({ businessName: '', email: '', storeUrl: '', orders: '', category: '' });
         setFocused(null);
       }, 300);
     }
@@ -684,7 +1238,7 @@ function DemoModal({ open, onClose, type, triggerToast }) {
   if (!open) return null;
 
   const handleContinue = () => {
-    if (form.businessName && form.email) setStep(2);
+    if (form.businessName && form.email && form.storeUrl) setStep(2);
   };
   const handleSubmit = () => {
     setSubmitted(true);
@@ -785,12 +1339,36 @@ function DemoModal({ open, onClose, type, triggerToast }) {
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                     />
                   </div>
+
+                  {/* Shopify Store URL */}
+                  <div className="relative">
+                    <div
+                      className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
+                        focused === 'storeUrl' ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                      }`}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                    </div>
+                    <input
+                      type="text"
+                      className={`${inputBase} ${focused === 'storeUrl' ? inputFocus : inputIdle}`}
+                      placeholder="yourstore.myshopify.com"
+                      value={form.storeUrl}
+                      onFocus={() => setFocused('storeUrl')}
+                      onBlur={() => setFocused(null)}
+                      onChange={(e) => setForm({ ...form, storeUrl: e.target.value })}
+                    />
+                  </div>
                 </div>
 
                 <button
                   onClick={handleContinue}
-                  disabled={!form.businessName || !form.email}
-                  className={`mt-6 ${form.businessName && form.email ? btnPrimary : btnDisabled}`}
+                  disabled={!form.businessName || !form.email || !form.storeUrl}
+                  className={`mt-6 ${form.businessName && form.email && form.storeUrl ? btnPrimary : btnDisabled}`}
                 >
                   Continue
                 </button>
@@ -962,6 +1540,10 @@ export default function App() {
   }, [view]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [view]);
+
+  useEffect(() => {
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
@@ -986,6 +1568,7 @@ export default function App() {
   const handleCta = (type) => {
     if (type === 'demo') setModal('demo');
     else if (type === 'trial' || type === 'free' || type === 'pro') setModal('trial');
+    else if (type === 'view-product') setView('product-page');
     else triggerToast('Action queued for review');
   };
 
@@ -1005,16 +1588,24 @@ export default function App() {
               <TrustSection />
               <FinalCTA onCta={handleCta} />
             </>
-          ) : (
+          ) : view === 'product' ? (
             <>
               <ProductViewSection mode={mode} setMode={setMode} onCta={handleCta} />
+              <FinalCTA onCta={handleCta} />
+            </>
+          ) : view === 'privacy' ? (
+            <PrivacyPolicyPage onNavigate={setView} />
+          ) : view === 'product-page' ? (
+            <ProductPage onCta={handleCta} />
+          ) : (
+            <>
               <PricingSection openFaq={openFaq} setOpenFaq={setOpenFaq} onCta={handleCta} />
               <FinalCTA onCta={handleCta} />
             </>
           )}
         </div>
       </main>
-      <Footer />
+      <Footer onNavigate={setView} />
       <DemoModal open={modal !== null} onClose={() => setModal(null)} type={modal} triggerToast={triggerToast} />
       <Toast message={toast} show={showToast} onClose={() => setShowToast(false)} />
     </div>
