@@ -668,6 +668,7 @@ function DemoModal({ open, onClose, type, triggerToast }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ businessName: '', email: '', orders: '', category: '' });
+  const [focused, setFocused] = useState(null);
 
   useEffect(() => {
     if (!open) {
@@ -675,6 +676,7 @@ function DemoModal({ open, onClose, type, triggerToast }) {
         setStep(1);
         setSubmitted(false);
         setForm({ businessName: '', email: '', orders: '', category: '' });
+        setFocused(null);
       }, 300);
     }
   }, [open]);
@@ -689,71 +691,130 @@ function DemoModal({ open, onClose, type, triggerToast }) {
     setTimeout(() => {
       triggerToast('Demo request queued');
       onClose();
-    }, 3500);
+    }, 4000);
   };
 
+  const inputBase = 'focus-ring w-full rounded-[18px] border bg-white py-4 pl-12 pr-4 text-base outline-none placeholder:text-[var(--color-muted)] transition-all duration-200';
+  const inputIdle = 'border-[var(--color-line)]';
+  const inputFocus = 'border-[var(--color-accent)] shadow-[0_0_0_3px_rgba(7,213,104,0.12)]';
+  const inputError = 'border-[var(--color-alert)]';
+
+  const btnPrimary = 'hover-lift focus-ring w-full rounded-full py-4 text-sm font-semibold bg-[var(--color-accent)] text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)] transition-all duration-200 active:scale-[0.98]';
+  const btnDisabled = 'w-full rounded-full py-4 text-sm font-semibold bg-[rgba(18,21,31,0.08)] text-[var(--color-muted)] cursor-not-allowed';
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(18,21,31,0.28)] p-4">
-      <div className="view-panel relative w-full max-w-md rounded-[28px] border border-[var(--color-line)] bg-white p-8 shadow-[0_30px_90px_rgba(18,21,31,0.18)]">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(18,21,31,0.32)] p-4 backdrop-blur-sm">
+      <div className="view-panel relative w-full max-w-[440px] rounded-[28px] border border-[var(--color-line)] bg-white p-8 shadow-[0_30px_90px_rgba(18,21,31,0.18)]">
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute right-4 top-4 rounded-full p-2 text-[var(--color-muted)] transition-colors hover:bg-[rgba(18,21,31,0.04)] hover:text-[var(--color-text)]"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
         {!submitted ? (
           <>
-            <div className="mb-6">
-              <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Book demo</div>
-              <div className="mb-1 text-xs text-[var(--color-muted)]">Step {step} of 2</div>
-              <div className="h-1.5 w-full rounded-full bg-[rgba(18,21,31,0.06)]">
-                <div className={`h-full rounded-full bg-[var(--color-accent)] transition-all duration-500 ${step === 1 ? 'w-1/2' : 'w-full'}`} />
+            {/* Header */}
+            <div className="mb-8">
+              <div className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Book demo</div>
+              <div className="mb-4 text-xs text-[var(--color-muted)]">Step {step} of 2</div>
+              {/* Progress bar */}
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[rgba(18,21,31,0.06)]">
+                <div
+                  className="h-full rounded-full bg-[var(--color-accent)] transition-all duration-500 ease-out"
+                  style={{ width: step === 1 ? '50%' : '100%' }}
+                />
               </div>
             </div>
-            {step === 1 ? (
-              <div>
-                <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">Tell us about your store</h3>
-                <div className="mt-6 space-y-4">
+
+            {/* Step 1 — Business Info */}
+            {step === 1 && (
+              <div className="animate-[fadeIn_300ms_ease-out]">
+                <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">
+                  Tell us about your store
+                </h3>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">We'll personalize your demo around your inventory.</p>
+
+                <div className="mt-7 space-y-4">
+                  {/* Business Name */}
                   <div className="relative">
-                    <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-muted)]">
+                    <div
+                      className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
+                        focused === 'businessName' ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                      }`}
+                    >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                         <polyline points="9 22 9 12 15 12 15 22" />
                       </svg>
                     </div>
                     <input
-                      className="focus-ring w-full rounded-[18px] border border-[var(--color-line)] bg-white py-4 pl-12 pr-4 text-base outline-none placeholder:text-[var(--color-muted)]"
+                      type="text"
+                      className={`${inputBase} ${focused === 'businessName' ? inputFocus : inputIdle}`}
                       placeholder="Business name"
                       value={form.businessName}
+                      onFocus={() => setFocused('businessName')}
+                      onBlur={() => setFocused(null)}
                       onChange={(e) => setForm({ ...form, businessName: e.target.value })}
                     />
                   </div>
+
+                  {/* Email */}
                   <div className="relative">
-                    <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-muted)]">
+                    <div
+                      className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
+                        focused === 'email' ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'
+                      }`}
+                    >
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                         <polyline points="22,6 12,13 2,6" />
                       </svg>
                     </div>
                     <input
-                      className="focus-ring w-full rounded-[18px] border border-[var(--color-line)] bg-white py-4 pl-12 pr-4 text-base outline-none placeholder:text-[var(--color-muted)]"
-                      placeholder="Email address"
                       type="email"
+                      className={`${inputBase} ${focused === 'email' ? inputFocus : inputIdle}`}
+                      placeholder="Email address"
                       value={form.email}
+                      onFocus={() => setFocused('email')}
+                      onBlur={() => setFocused(null)}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                     />
                   </div>
                 </div>
+
                 <button
                   onClick={handleContinue}
                   disabled={!form.businessName || !form.email}
-                  className={`hover-lift focus-ring mt-6 w-full rounded-full py-4 text-sm font-semibold transition-all ${form.businessName && form.email ? 'bg-[var(--color-accent)] text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]' : 'bg-[rgba(18,21,31,0.08)] text-[var(--color-muted)] cursor-not-allowed'}`}
+                  className={`mt-6 ${form.businessName && form.email ? btnPrimary : btnDisabled}`}
                 >
                   Continue
                 </button>
               </div>
-            ) : (
-              <div>
-                <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">Help us understand your inventory</h3>
-                <div className="mt-6 space-y-4">
+            )}
+
+            {/* Step 2 — Context */}
+            {step === 2 && (
+              <div className="animate-[fadeIn_300ms_ease-out]">
+                <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">
+                  Help us understand your inventory
+                </h3>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">Takes 10 seconds. No spreadsheets required.</p>
+
+                <div className="mt-7 space-y-4">
+                  {/* Monthly Orders */}
                   <div className="relative">
                     <select
-                      className="focus-ring w-full appearance-none rounded-[18px] border border-[var(--color-line)] bg-white py-4 px-4 text-base outline-none"
+                      className={`focus-ring w-full appearance-none rounded-[18px] border bg-white py-4 px-4 text-base outline-none transition-all duration-200 ${
+                        focused === 'orders' ? 'border-[var(--color-accent)] shadow-[0_0_0_3px_rgba(7,213,104,0.12)]' : 'border-[var(--color-line)]'
+                      } ${form.orders ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}`}
                       value={form.orders}
+                      onFocus={() => setFocused('orders')}
+                      onBlur={() => setFocused(null)}
                       onChange={(e) => setForm({ ...form, orders: e.target.value })}
                     >
                       <option value="" disabled>Monthly orders</option>
@@ -768,10 +829,16 @@ function DemoModal({ open, onClose, type, triggerToast }) {
                       </svg>
                     </div>
                   </div>
+
+                  {/* Category */}
                   <div className="relative">
                     <select
-                      className="focus-ring w-full appearance-none rounded-[18px] border border-[var(--color-line)] bg-white py-4 px-4 text-base outline-none"
+                      className={`focus-ring w-full appearance-none rounded-[18px] border bg-white py-4 px-4 text-base outline-none transition-all duration-200 ${
+                        focused === 'category' ? 'border-[var(--color-accent)] shadow-[0_0_0_3px_rgba(7,213,104,0.12)]' : 'border-[var(--color-line)]'
+                      } ${form.category ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}`}
                       value={form.category}
+                      onFocus={() => setFocused('category')}
+                      onBlur={() => setFocused(null)}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}
                     >
                       <option value="" disabled>Category</option>
@@ -787,25 +854,30 @@ function DemoModal({ open, onClose, type, triggerToast }) {
                     </div>
                   </div>
                 </div>
-                <div className="mt-6 flex flex-col gap-3">
-                  <button
-                    onClick={handleSubmit}
-                    disabled={!form.orders || !form.category}
-                    className={`hover-lift focus-ring w-full rounded-full py-4 text-sm font-semibold transition-all ${form.orders && form.category ? 'bg-[var(--color-accent)] text-[#062912] shadow-[0_14px_30px_rgba(7,213,104,0.28)]' : 'bg-[rgba(18,21,31,0.08)] text-[var(--color-muted)] cursor-not-allowed'}`}
-                  >
-                    Get My Demo
-                  </button>
-                  <button onClick={() => setStep(1)} className="text-sm text-[var(--color-muted)] hover:text-[var(--color-text)]">
-                    Back
-                  </button>
-                </div>
+
+                <button
+                  onClick={handleSubmit}
+                  disabled={!form.orders || !form.category}
+                  className={`mt-6 ${form.orders && form.category ? btnPrimary : btnDisabled}`}
+                >
+                  Get My Demo
+                </button>
+
+                <button
+                  onClick={() => setStep(1)}
+                  className="mt-3 w-full text-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+                >
+                  Back
+                </button>
               </div>
             )}
           </>
         ) : (
-          <div className="py-4 text-center">
+          /* Success Screen */
+          <div className="animate-[fadeIn_400ms_ease-out] py-4 text-center">
+            {/* Pulsing check icon */}
             <div className="mb-6 flex justify-center">
-              <div className="relative h-16 w-16">
+              <div className="relative">
                 <div className="absolute inset-0 animate-ping rounded-full bg-[var(--color-accent)] opacity-20" />
                 <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)]">
                   <svg className="animate-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
@@ -814,26 +886,27 @@ function DemoModal({ open, onClose, type, triggerToast }) {
                 </div>
               </div>
             </div>
-            <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">We're preparing your demo</h3>
-            <p className="mt-2 text-[var(--color-muted)]">You'll get access shortly. We'll show exactly what to restock.</p>
+
+            <h3 className="font-display text-[1.6rem] font-[700] tracking-[-0.04em] text-[var(--color-text)]">
+              We're preparing your demo
+            </h3>
+            <p className="mt-2 text-[var(--color-muted)]">
+              You'll get access shortly. We'll show exactly what to restock.
+            </p>
+
+            {/* Mock preview cards */}
             <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="rounded-[22px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-4">
+              <div className="rounded-[20px] border border-[rgba(229,72,77,0.16)] bg-[linear-gradient(180deg,#fff_0%,#fff7f7_100%)] p-5 text-left">
                 <div className="font-display text-[2rem] font-[700] tracking-[-0.05em] text-[var(--color-alert)]">$4,320</div>
                 <div className="mt-1 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">at risk</div>
               </div>
-              <div className="rounded-[22px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-4">
+              <div className="rounded-[20px] border border-[var(--color-line)] bg-[rgba(18,21,31,0.02)] p-5 text-left">
                 <div className="font-display text-[2rem] font-[700] tracking-[-0.05em] text-[var(--color-text)]">5</div>
                 <div className="mt-1 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">products running out</div>
               </div>
             </div>
           </div>
         )}
-        <button onClick={onClose} className="absolute right-4 top-4 rounded-full p-2 text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
       </div>
     </div>
   );
